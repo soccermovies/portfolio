@@ -1,0 +1,26 @@
+---
+import Layout from '../layouts/Layout.astro';
+import Intro from '../components/home/Intro.astro';
+import Education from '../components/home/Education.astro';
+import Skills from '../components/home/Skills.astro';
+import Contact from '../components/home/Contact.astro';
+import { nombre } from '../data/profile';
+---
+
+<Layout titulo={`${nombre} · Análisis de datos`}>
+  <Intro />
+  <div class="sections">
+    <Education />
+    <Skills />
+    <Contact />
+  </div>
+</Layout>
+
+<style>
+  .sections {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: clamp(4.5rem, 8vw, 7rem);
+    margin-top: clamp(2.75rem, 5.5vw, 4.75rem);
+  }
+</style>

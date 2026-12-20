@@ -1,0 +1,66 @@
+---
+import '@fontsource-variable/dm-sans';
+import '@fontsource/instrument-serif/latin-400.css';
+import '@fontsource/instrument-serif/latin-400-italic.css';
+import '../styles/global.css';
+import SiteHeader from '../components/SiteHeader.astro';
+import { nombre } from '../data/profile';
+
+interface Props {
+  titulo: string;
+}
+
+const { titulo } = Astro.props;
+---
+
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width" />
+    <script is:inline>
+      // Aplica la preferencia antes de que el navegador pinte la página.
+      try {
+        if (localStorage.getItem('tema') === 'dark') {
+          document.documentElement.dataset.theme = 'dark';
+        }
+      } catch {
+        // Si el navegador bloquea el almacenamiento, se inicia en modo claro.
+      }
+    </script>
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <meta name="generator" content={Astro.generator} />
+    <title>{titulo}</title>
+  </head>
+  <body id="perfil">
+    <SiteHeader />
+    <main>
+      <slot />
+    </main>
+    <footer>
+      <span>{nombre}</span>
+      <a href="#perfil">Volver arriba ↑</a>
+    </footer>
+  </body>
+</html>
+
+<style>
+  main, footer {
+    padding-inline: var(--gutter);
+  }
+
+  main {
+    padding-block: clamp(2.75rem, 5.5vw, 4.75rem) clamp(4rem, 8vw, 6rem);
+  }
+
+  footer {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    padding-block: 1.75rem;
+    color: var(--muted);
+    border-top: 1px solid var(--line);
+    font-size: 0.875rem;
+  }
+</style>

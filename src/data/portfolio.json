@@ -1,0 +1,56 @@
+{
+  "profile": {
+    "nombre": "Albani Barragán",
+    "correo": "albanigabrielabarragan@gmail.com",
+    "ubicacion": "Venezuela",
+    "especialidad": "Ingeniería en Informática",
+    "redes": [
+      {
+        "nombre": "GitHub",
+        "url": "https://github.com/soccermovies"
+      },
+      {
+        "nombre": "LinkedIn",
+        "url": "https://www.linkedin.com/in/albani-barrag%C3%A1n"
+      }
+    ],
+    "biografia": "Me interesa transformar datos en información útil para la toma de decisiones. Trabajo con herramientas como Python, SQL, Excel y Power BI para explorar, procesar, analizar y visualizar información. Mi objetivo es desarrollar soluciones basadas en datos que permitan identificar oportunidades, comprender tendencias y optimizar procesos."
+  },
+  "skills": [
+    {
+      "label": "Frontend",
+      "description": "HTML, CSS, JavaScript y Astro."
+    },
+    {
+      "label": "Backend",
+      "description": "Python y desarrollo de APIs."
+    },
+    {
+      "label": "Bases de datos",
+      "description": "SQL y gestión de bases de datos relacionales."
+    },
+    {
+      "label": "Herramientas",
+      "description": "Git, GitHub y Excel."
+    }
+  ],
+  "experiences": [],
+  "education": [
+    {
+      "titulo": "Ingeniería en Informática",
+      "organizacion": "Universidad Centroccidental Lisandro Alvarado (UCLA)",
+      "periodo": "2019 – 2026",
+      "certificaciones": [
+        {
+          "nombre": "Python Intermedio"
+        },
+        {
+          "nombre": "SQL Básico"
+        },
+        {
+          "nombre": "Excel para Análisis de Datos"
+        }
+      ]
+    }
+  ]
+}

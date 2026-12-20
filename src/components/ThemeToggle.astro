@@ -1,0 +1,90 @@
+---
+import Moon from '../assets/icons/moon.svg';
+import Sun from '../assets/icons/sun.svg';
+---
+
+<button id="theme-toggle" type="button" hidden>
+  <Moon class="moon" />
+  <Sun class="sun" />
+</button>
+
+<script>
+  const root = document.documentElement;
+  const toggle = document.querySelector<HTMLButtonElement>('#theme-toggle');
+
+  if (toggle) {
+    const aplicarTema = (tema: 'light' | 'dark') => {
+      root.dataset.theme = tema;
+      toggle.title = tema === 'dark' ? 'Cambiar a modo claro' : 'Cambiar a modo oscuro';
+      toggle.setAttribute('aria-label', toggle.title);
+    };
+
+    aplicarTema(root.dataset.theme === 'dark' ? 'dark' : 'light');
+    toggle.hidden = false;
+
+    toggle.addEventListener('click', () => {
+      const tema = root.dataset.theme === 'dark' ? 'light' : 'dark';
+      aplicarTema(tema);
+      try {
+        localStorage.setItem('tema', tema);
+      } catch {
+        // La página sigue funcionando si el navegador bloquea el almacenamiento.
+      }
+    });
+
+    window.addEventListener('pageshow', (event) => {
+      if (!event.persisted) return;
+      try {
+        aplicarTema(localStorage.getItem('tema') === 'dark' ? 'dark' : 'light');
+      } catch {
+        // Conserva el tema de la página restaurada.
+      }
+    });
+  }
+</script>
+
+<style>
+  button {
+    flex: none;
+    width: 2.625rem;
+    height: 2.625rem;
+    padding: 0;
+    border: 0;
+    border-radius: 50%;
+    background: transparent;
+    color: var(--muted);
+    cursor: pointer;
+  }
+
+  button:hover {
+    background: var(--active);
+    color: var(--ink);
+  }
+
+  button :global(svg) {
+    margin: auto;
+    display: block;
+  }
+
+  :global(:root:not([data-theme="dark"])) button :global(.sun),
+  :global(:root[data-theme="dark"]) button :global(.moon) {
+    display: none;
+  }
+
+  @media (max-width: 23rem) {
+    button {
+      width: 2rem;
+      height: 2rem;
+    }
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    button {
+      transition: background-color 150ms ease-out, transform 150ms ease-out;
+    }
+
+    button:active {
+      transform: scale(0.97);
+    }
+  }
+</style>

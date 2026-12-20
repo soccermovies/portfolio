@@ -1,0 +1,75 @@
+
+---
+import GraduationCap from '../../assets/icons/graduation-cap.svg';
+import TimelineEntry from './TimelineEntry.astro';
+import { education as educationData } from '../../data/profile';
+
+interface Certification {
+  nombre: string;
+}
+
+interface Education {
+  titulo: string;
+  organizacion: string;
+  periodo: string;
+  certificaciones: Certification[];
+}
+
+interface Props {
+  id?: string;
+  education?: Education[];
+}
+
+const {
+  id = 'formacion',
+  education = educationData,
+} = Astro.props;
+---
+
+<section id={id} aria-labelledby={`${id}-titulo`}>
+  <h2 id={`${id}-titulo`}>
+    <GraduationCap />
+    Formación
+  </h2>
+
+  <div class="education">
+    {education.map((item) => (
+      <TimelineEntry
+        titulo={item.titulo}
+        organizacion={item.organizacion}
+      >
+        <Fragment slot="fechas">
+          {item.periodo}
+        </Fragment>
+
+        <div class="certifications">
+          <h4>Certificaciones de DataCamp</h4>
+
+          <ul>
+            {item.certificaciones.map((certification) => (
+              <li>{certification.nombre}</li>
+            ))}
+          </ul>
+        </div>
+      </TimelineEntry>
+    ))}
+  </div>
+</section>
+
+<style>
+  .education {
+    margin-top: 1.625rem;
+  }
+
+  .certifications h4 {
+    font-size: 0.95rem;
+    font-weight: 600;
+    color: var(--ink);
+  }
+
+  ul {
+    color: var(--muted);
+    margin-top: 0.5rem;
+    padding-left: 1.125rem;
+  }
+</style>

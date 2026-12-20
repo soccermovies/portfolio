@@ -1,0 +1,30 @@
+---
+interface Props {
+  title: string;
+  description?: string;
+}
+
+const { title, description } = Astro.props;
+---
+
+<section class="experiment" aria-label={title}>
+  <h2>{title}</h2>
+  {description && <p class="description">{description}</p>}
+  <slot />
+</section>
+
+<style>
+  .experiment {
+    margin: 3rem 0;
+    max-width: 42rem;
+  }
+
+  h2 {
+    margin-bottom: 1rem;
+    font-size: clamp(1.4rem, 3vw, 1.75rem);
+  }
+
+  .description {
+    color: var(--muted);
+  }
+</style>

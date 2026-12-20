@@ -1,0 +1,52 @@
+
+---
+import Briefcase from '../../assets/icons/briefcase.svg';
+import TimelineEntry from './TimelineEntry.astro';
+
+interface DateInfo {
+  datetime: string;
+  texto: string;
+}
+
+interface Experience {
+  titulo: string;
+  organizacion: string;
+  fechaInicio: DateInfo;
+  fechaFin: DateInfo;
+  proyecto?: string;
+  descripcion: string;
+}
+
+interface Props {
+  id?: string;
+  experiences: Experience[];
+}
+
+const {
+  id = 'experiencia',
+  experiences,
+} = Astro.props;
+---
+
+<section id={id} aria-labelledby={`${id}-titulo`}>
+  <h2 id={`${id}-titulo`}>
+    <Briefcase />
+    Experiencia
+  </h2>
+
+  <div class="timeline">
+    {experiences.map((experience) => (
+      <TimelineEntry {...experience} />
+    ))}
+  </div>
+</section>
+
+<style>
+  section {
+    scroll-margin-top: 2rem;
+  }
+
+  .timeline {
+    margin-top: 1.625rem;
+  }
+</style>
